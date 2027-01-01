@@ -54,7 +54,10 @@
         "test": "phpunit",
         "test:unit": "phpunit --testsuite unit",
         "test:feature": "phpunit --testsuite feature",
-        "stan": "phpstan analyse --no-progress --memory-limit=1G",
+        "stan": [
+            "@php vendor/bin/testbench package:discover --ansi",
+            "phpstan analyse --no-progress --memory-limit=1G"
+        ],
         "pint": "pint --test",
         "lint": "pint",
         "rector": "rector process --dry-run",
