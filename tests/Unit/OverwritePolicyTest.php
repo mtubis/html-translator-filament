@@ -18,9 +18,7 @@ final class OverwritePolicyTest extends TestCase
     {
         $matrix = [];
         foreach (OverwritePolicy::cases() as $policy) {
-            foreach ([null, ...TranslationStatus::cases()] as $status) {
-                $matrix[$policy->value][$status->value ?? 'none'] = $policy->allows($status);
-            }
+            $matrix[$policy->value] = $this->allowedStates($policy);
         }
 
         self::assertSame([
@@ -28,5 +26,18 @@ final class OverwritePolicyTest extends TestCase
             'overwrite_machine' => ['none' => true, 'missing' => true, 'machine' => true, 'reviewed' => false],
             'force' => ['none' => true, 'missing' => true, 'machine' => true, 'reviewed' => true],
         ], $matrix);
+    }
+
+    /**
+     * @return array<array-key, bool>
+     */
+    private function allowedStates(OverwritePolicy $policy): array
+    {
+        $allowed = [];
+        foreach ([null, ...TranslationStatus::cases()] as $status) {
+            $allowed[$status->value ?? 'none'] = $policy->allows($status);
+        }
+
+        return $allowed;
     }
 }
