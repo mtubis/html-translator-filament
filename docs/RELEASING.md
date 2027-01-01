@@ -10,7 +10,8 @@ public API, and the CHANGELOG says how. Releases are cut from `main`.
    this `main`.
 3. **CHANGELOG**: move `[Unreleased]` into `## [X.Y.Z] - YYYY-MM-DD` with a one-line summary, and update the link
    references at the bottom.
-4. **Constraints**: `mtubis/html-translator-laravel` stays `^0.2` until the plugin uses a newer minor.
+4. **Constraints**: `mtubis/html-translator-laravel` stays `^0.2` until the plugin uses a newer minor. Run
+   `composer update` and `composer audit`; raise the minimum of a direct dependency that has an advisory.
 5. **Commit** (`docs: release X.Y.Z`), push, wait for CI.
 6. **Tag and publish** (maintainer):
 
