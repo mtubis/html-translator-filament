@@ -40,7 +40,6 @@ final class HtmlTranslatorFilamentServiceProvider extends ServiceProvider
 
         // `->translateWithAi()` on any form field; `->hintAction(TranslateFieldAction::make())` is the explicit form.
         // A regular closure, not an arrow function: Macroable rebinds $this to the field.
-        // A regular closure, not an arrow function: Macroable rebinds $this to the field (rector.php skips this file).
         Field::macro('translateWithAi', function (): mixed {
             return TranslateFieldAction::attachTo($this);
         });
