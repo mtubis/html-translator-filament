@@ -6,6 +6,21 @@ While the version is 0.x, a minor version may change the public API; this file s
 
 ## [Unreleased]
 
+## [0.2.2] - 2027-01-01
+
+Security update: the plugin can no longer be installed with a Filament version that has a known security advisory. The
+plugin's behaviour, configuration and public API are unchanged.
+
+### Security
+- `filament/filament` is required as `^5.12.1` (was `^5.0`), the first release that fixes the advisories published up to
+  this date, among them bypasses of multi-factor authentication.
+- The plugin does not restrict Laravel and Livewire itself. Laravel before 13.46.0 and Livewire before 4.4.14 (a critical
+  one: remote code execution) have known advisories: update them and run `composer audit` in the application.
+
+### Changed
+- The development dependency `laravel/pint` is required as `^1.32.2`, which fixes an advisory.
+- The test suite passes with Filament 5.12 and PHPStan 2.4.
+
 ## [0.2.1] - 2026-11-14
 
 Supply-chain hardening; no change to the plugin's code or public API.
@@ -104,7 +119,8 @@ translations are missing, unreviewed or stale.
   translations, keys or exception details from outside the translator.
 - English and Spanish UI strings.
 
-[Unreleased]: https://github.com/mtubis/html-translator-filament/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/mtubis/html-translator-filament/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/mtubis/html-translator-filament/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/mtubis/html-translator-filament/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/mtubis/html-translator-filament/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/mtubis/html-translator-filament/compare/v0.1.1...v0.1.2
